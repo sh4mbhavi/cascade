@@ -1,0 +1,32 @@
+{
+  "variant": "hybrid",
+  "auc_loocv": 0.9922222222222221,
+  "ci_95_low": 0.9744160177975528,
+  "ci_95_high": 1.0,
+  "h1_classification": "strong_support",
+  "feature_importances": {
+    "account_age_days": 0.014666666666666685,
+    "account_karma": 0.010666666666666687,
+    "subreddit_coherence": 0.1155,
+    "time_to_first_crosspost_s": 0.0,
+    "first_hour_comment_velocity": 0.05383333333333334,
+    "network_distance_mean": 0.03783333333333335
+  },
+  "calibration_method": "isotonic",
+  "col_medians": [
+    410.6583333333333,
+    475.0,
+    0.4499008399871479,
+    604800.0,
+    11.0,
+    4.333333333333333
+  ],
+  "model_version": "cascade_rf_v1",
+  "n_cases": 60,
+  "n_authentic": 30,
+  "n_synthetic": 30,
+  "seed": 20260502,
+  "loocv_n_folds": 60,
+  "bootstrap_n_resamples": 10000,
+  "permutation_n_repeats": 100
+}

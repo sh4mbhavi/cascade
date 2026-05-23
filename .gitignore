@@ -1,0 +1,46 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+env/
+venv/
+.venv/
+pip-wheel-metadata/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.spec
+
+# Case working directories (runtime artefacts, not source)
+cases/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Models — ignore the top-level scratch dir but commit bundled package models
+models/
+*.pkl
+# Allow the models bundled inside the cascade package (needed for pip install)
+!cascade/models/
+!cascade/models/*.joblib
+!cascade/models/*.json
+
+# Dataset (generated, not source)
+data/
+
+# Logs
+*.log

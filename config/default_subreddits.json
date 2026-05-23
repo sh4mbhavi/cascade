@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.1",
+  "schema_notes": "Each entry has a stable `subreddit` key plus citation fields (`category`, `source_url`, `verification`). Citations populated 2026-05-08 for v0.9.0 viva defence. The list itself is unchanged from v0.5.0-rc1 — only metadata added.",
+  "purpose": "F3 (subreddit_coherence) computes the fraction of an account's recent post history that falls in the same topical cluster as the source-post subreddit. When the source subreddit is `default` (topically unconstrained / catch-all), this metric is undefined, so we emit the F3_SENTINEL = -1.0 instead. The exclusion list captures Reddit's historical default subscriptions plus a small number of currently-largest catch-all subreddits whose breadth precludes meaningful topical-coherence scoring.",
+  "exclusion_list": [
+    {
+      "subreddit": "funny",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed in Olson 2014 default-subreddit analysis (then-current Reddit defaults); also #1 by subscribers in 2025/2026 third-party trackers (https://blog.oneupapp.io/biggest-subreddits/)."
+    },
+    {
+      "subreddit": "AskReddit",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed in Olson 2014 default-subreddit analysis; also top-3 by subscribers in 2025/2026 (https://blog.oneupapp.io/biggest-subreddits/). Open-question format is topic-agnostic by design."
+    },
+    {
+      "subreddit": "pics",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed in Olson 2014 default-subreddit analysis; also top-15 by subscribers in 2025/2026 (https://blog.oneupapp.io/biggest-subreddits/). Image-only format with no topical constraint."
+    },
+    {
+      "subreddit": "videos",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed in Olson 2014 default-subreddit analysis; also top-20 by subscribers in 2025/2026 (https://blog.oneupapp.io/biggest-subreddits/). Video-only format with no topical constraint."
+    },
+    {
+      "subreddit": "aww",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed in Olson 2014 default-subreddit analysis; also top-10 by subscribers in 2025/2026 (https://blog.oneupapp.io/biggest-subreddits/). Cute-content catch-all with no topical focus."
+    },
+    {
+      "subreddit": "gifs",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://www.themarysue.com/subreddits-updated/",
+      "verification": "Added to Reddit's default subscription list in the May 2014 reshuffle (TheMarySue contemporaneous coverage); top-20 by subscribers in 2025/2026 (https://recreationrush.com/most-popular-subreddits/). Format-defined, topically unconstrained."
+    },
+    {
+      "subreddit": "memes",
+      "category": "current_top_50_only",
+      "source_url": "https://blog.oneupapp.io/biggest-subreddits/",
+      "verification": "NOT a historical Reddit default (the meme-default slot was r/AdviceAnimals). Justified for exclusion only on current-top-50 grounds (#9 by subscribers in 2025/2026); the meme format is topically unconstrained. Honest provenance flag — defended as 'topically broad' on subscriber-volume + format basis only."
+    },
+    {
+      "subreddit": "Showerthoughts",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Added to Reddit's default subscription list mid-2014 (Olson 2014 analysis); top-15 by subscribers in 2025/2026. Format-defined idle-thought sub with no topical coherence."
+    },
+    {
+      "subreddit": "mildlyinteresting",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed as a Reddit default in Olson 2014 analysis; top-20 by subscribers in 2025/2026. Explicitly topic-agnostic (literally: 'mildly interesting' across any topic)."
+    },
+    {
+      "subreddit": "AdviceAnimals",
+      "category": "historical_default",
+      "source_url": "https://www.webpronews.com/reddit-gets-new-default-subreddits-boots-ratheism-rpolitics/",
+      "verification": "Reddit default subscription removed in the May 2014 reshuffle (WebProNews + TheMarySue contemporaneous coverage). Meme/image-macro format, topically broad. Subscriber rank has dropped post-defaults but historical-default status is firm."
+    },
+    {
+      "subreddit": "todayilearned",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed as a Reddit default in Olson 2014 analysis; top-5 by subscribers in 2025/2026. Trivia/factual format spanning every domain by design — definitionally topic-broad."
+    },
+    {
+      "subreddit": "dataisbeautiful",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Added to Reddit's default subscription list in the May 2014 reshuffle (Olson 2014 analysis); top-30 by subscribers in 2025/2026. Format-defined data-visualisation sub spanning all topics."
+    },
+    {
+      "subreddit": "explainlikeimfive",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://www.themarysue.com/subreddits-updated/",
+      "verification": "Added to Reddit's default subscription list in the May 2014 reshuffle (TheMarySue contemporaneous coverage); top-25 by subscribers in 2025/2026. Cross-topic Q&A format by design."
+    },
+    {
+      "subreddit": "tifu",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed as a Reddit default in Olson 2014 analysis; top-40 by subscribers in 2025/2026. Storytelling format, topically unconstrained."
+    },
+    {
+      "subreddit": "worldnews",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed as a Reddit default in Olson 2014 analysis; top-5 by subscribers in 2025/2026. News by definition spans every topic; included for breadth not absence-of-coherence — defensible on volume + cross-domain grounds."
+    },
+    {
+      "subreddit": "news",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed as a Reddit default in Olson 2014 analysis; top-15 by subscribers in 2025/2026. Same defence as r/worldnews — pan-topical news."
+    },
+    {
+      "subreddit": "nottheonion",
+      "category": "historical_default + current_top_50",
+      "source_url": "https://randalolson.com/2014/05/16/virality-trends-in-reddits-default-subreddits/",
+      "verification": "Listed as a Reddit default in Olson 2014 analysis; top-30 by subscribers in 2025/2026 (https://recreationrush.com/most-popular-subreddits/). Absurd/satirical-news catch-all with no topical focus."
+    }
+  ],
+  "follow_up": "For viva-grade primary-source provenance, an archive.org snapshot of /r/announcements posts from May 7-8 2014 (the original Reddit announcement of the default-list reshuffle) would supersede the third-party citations above. Not blocking for v0.9.0; flagged here for completeness."
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1",
+  "schema_notes": "Each bot has a verifiable username and a public source documenting its automated behaviour. Citation review 2026-05-08 replaced 8 of 10 v0.5.0-rc1 placeholder entries with verified bots; only `AutoModerator` and `savevideo` (casing fix from `SaveVideo`) carried over. Methodology change is deployment-only — the simulator generates engager usernames as `u_eng_*`/`u_extra_*` (never matches any real bot handle), so feature extraction on simulated data is unaffected (verified empirically 2026-05-08).",
+  "purpose": "F6 (network_distance_mean among first three engagers) treats each engager username as a node in a co-engagement graph. Automated accounts (mod bots, content-mirror bots, summon-on-comment utility bots) generate edges that don't reflect human social structure and would distort F6 if counted. This list filters them out at feature-extraction time. The list is necessarily incomplete — see `methodology_caveat` below.",
+  "bots": [
+    {
+      "username": "AutoModerator",
+      "category": "first_party_mod_bot",
+      "source_url": "https://mods.reddithelp.com/hc/en-us/articles/360002561632-AutoModerator",
+      "verification": "Reddit's first-party YAML-rule moderation bot, runs on essentially every subreddit. Comments via mod-rule triggers can be misread as human engagement; scope of exclusion is conservative (excludes all AutoModerator activity even though some comments are functional, not engagement). Documented in Reddit's official Help Center."
+    },
+    {
+      "username": "savevideo",
+      "category": "video_mirror_bot",
+      "source_url": "https://torrentfreak.com/reddit-orders-savevideo-bot-to-shutdown-or-face-lawsuit-210713/",
+      "verification": "Comment-summoned video downloader/mirror; received a Reddit cease-and-desist July 2021 and was rebranded as RapidSave (https://rapidsave.com/reddit-downloader-bot). Its activity is mirror-style content propagation. Note: canonical Reddit handle casing is lowercase `savevideo` (was `SaveVideo` in v0.5.0-rc1; corrected 2026-05-08)."
+    },
+    {
+      "username": "RepostSleuthBot",
+      "category": "repost_detection_bot",
+      "source_url": "https://github.com/barrycarey/RedditRepostSleuth",
+      "verification": "Open-source repost-detection bot; comments on posts with repost-confidence scores. Public GitHub repo (Barry Carey, MIT licence) and public web frontend at https://repostsleuth.com/. High-volume commenter on default and large subreddits; would distort F6 substantially if not excluded. Replaces v0.5.0-rc1 placeholder `RepostBot` (which did not correspond to a real account)."
+    },
+    {
+      "username": "AutoCrosspostBot",
+      "category": "crosspost_bot",
+      "source_url": "https://github.com/Toldry/RedditAutoCrosspostBot",
+      "verification": "Open-source crosspost bot (Toldry/RedditAutoCrosspostBot); automatically crossposts content between subreddits per a configured map. Public GitHub repo. Replaces v0.5.0-rc1 placeholders `CrosspostBot`, `ContentMirrorBot`, `video_mirror_bot` — none of which corresponded to real Reddit accounts."
+    },
+    {
+      "username": "sneakpeekbot",
+      "category": "subreddit_preview_bot",
+      "source_url": "https://github.com/ghnr/sneakpeekbot",
+      "verification": "Open-source bot (ghnr/sneakpeekbot); comments with snippet previews of subreddits mentioned in the parent post. Public GitHub repo. Comment behaviour is high-frequency on threads referencing subreddits — would inflate F6 engager-set if not excluded. Replaces v0.5.0-rc1 placeholder `reddit-bot` (generic name, no real account)."
+    },
+    {
+      "username": "RemindMeBot",
+      "category": "utility_summon_bot",
+      "source_url": "https://github.com/Watchful1/RemindMeBot",
+      "verification": "Open-source reminder bot (Watchful1/RemindMeBot); comments to confirm scheduled reminders when summoned by users. Public GitHub repo. Among the highest-volume comment bots on Reddit; exclusion is essential for F6 integrity. Replaces v0.5.0-rc1 placeholder `RedditVideoBot` (generic name, no real account)."
+    },
+    {
+      "username": "WikiTextBot",
+      "category": "content_mirror_bot",
+      "source_url": "https://www.reddit.com/r/WikiTextBot/",
+      "verification": "Wikipedia-summary bot; comments with the lead paragraph of any Wikipedia article linked in a post. Subreddit /r/WikiTextBot documents its operation publicly. Known to be largely retired post-2019 but historical comment volume on archived content remains; conservative exclusion. Replaces v0.5.0-rc1 placeholder `ImgurBot` (no real Imgur-operated Reddit bot account verified)."
+    },
+    {
+      "username": "GfycatBot",
+      "category": "video_mirror_bot_defunct",
+      "source_url": "https://medium.com/gfycat/introducing-gfycat-bot-for-reddit-6de7c65557d",
+      "verification": "Gfycat-operated mirror bot announced in 2017 (Medium post by Gfycat); commented with Gfycat-hosted versions of Reddit videos. Service shut down September 2023; bot is defunct, but archived comments and historical engagement still match the username. Honest caveat: exact case-sensitive handle could not be re-verified post-shutdown — kept for archival completeness, retain `GfycatBot` from v0.5.0-rc1 unchanged."
+    }
+  ],
+  "methodology_caveat": "This 8-entry list is not exhaustive of Reddit's automated-account population. Real-Reddit bots evolve continuously and a complete enumeration is out of scope for a SIT282 student project. The list captures the highest-volume well-documented offenders; deployment-time application of F6 in a real forensic scenario would require an extended and continuously-updated list (this is identified as future work). Simulator data is NOT affected by this list (engager names use the `u_eng_*` / `u_extra_*` synthetic naming convention; verified 2026-05-08).",
+  "v0_5_0_rc1_swap_log": {
+    "kept": ["AutoModerator", "savevideo (case-corrected from SaveVideo)"],
+    "removed_unverifiable": ["reddit-bot", "video_mirror_bot", "ImgurBot", "ContentMirrorBot", "RepostBot", "CrosspostBot", "RedditVideoBot"],
+    "added_verified_replacements": ["RepostSleuthBot", "AutoCrosspostBot", "sneakpeekbot", "RemindMeBot", "WikiTextBot", "GfycatBot"],
+    "rationale": "Original v0.5.0-rc1 placeholders were generic names (e.g., `RepostBot`, `CrosspostBot`) that did not correspond to documented Reddit accounts. Replaced with bots that have public GitHub repositories or third-party documentation. Net count: 10 → 8 (shed 2 unverifiable entries that had no documented equivalents in their category)."
+  }
+}
